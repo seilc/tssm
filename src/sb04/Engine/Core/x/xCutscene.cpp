@@ -571,7 +571,7 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
 
                 U32 shadowBits = 0;
                 xBox combinedAnimBound;
-                combinedAnimBound.upper.x = -1e38f;
+                combinedAnimBound.upper.x = -HUGE;
                 visIdx = 0;
 
                 while (model) {
