@@ -10,6 +10,12 @@
 #include <rpworld.h>
 #include <rpptank.h>
 
+#define xIF_SPHERE_VISIBLE(c, r)                \
+    RwSphere worldsph;                          \
+    worldsph.center = (c);                      \
+    worldsph.radius = (r);                      \
+    if (RwCameraFrustumTestSphere(xglobals->screen->icam, &worldsph) != rwSPHEREOUTSIDE)
+
 typedef struct iColor_tag iColor;
 
 enum { BLOCK_SIZE = 80 };
