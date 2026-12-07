@@ -1,10 +1,12 @@
-The SpongeBob SquarePants Movie (GameCube)  
-[![Build Status]][actions] [![GGVE78 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
-=============
+# The SpongeBob SquarePants Movie
+
+[![Build Status]][actions] [![GGVE78 Progress]][treemap] [![GGVX78 Progress]][treemap] [![GGVD78 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/tssm/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/tssm/actions/workflows/build.yml
 [GGVE78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FGGVE78.json
+[GGVX78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FGGVX78.json
+[GGVD78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FGGVD78.json
 [treemap]: https://seilc.github.io/tssm/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
@@ -16,35 +18,36 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A work-in-progress matching decompilation of *The SpongeBob SquarePants Movie* for the GameCube (USA, `GGVE78`;
-Europe, `GGVX78`; Germany, `GGVD78`), built on Heavy Iron's EvilEngine. Much of the engine is shared with the
-[Ratatouille prototype decomp](https://github.com/seilc/rat), [Rise of the Underminer](https://github.com/seilc/rotu)
-and [The Incredibles](https://github.com/seilc/incredibles), which this project ports matched code from.
+A work-in-progress decompilation of *The SpongeBob SquarePants Movie* for the GameCube. The game runs on
+[EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named) game engine for the
+PlayStation 2, GameCube, and Xbox. Much of the engine code comes from the decompilations of the
+[Ratatouille prototype](https://github.com/seilc/rat), [Rise of the Underminer](https://github.com/seilc/rotu), and
+[The Incredibles](https://github.com/seilc/incredibles), since these games share the engine. EvilEngine itself is also
+being decompiled, in [evilengine](https://github.com/seilc/evilengine).
 
-Based on the community decompilation [bfbbdecomp/tssm](https://github.com/bfbbdecomp/tssm) at
-[`50ea0176`](https://github.com/bfbbdecomp/tssm/commit/50ea0176), whose history this repository keeps. Upstream
-changes after that commit are not merged.
+This repository started from the community decompilation [bfbbdecomp/tssm](https://github.com/bfbbdecomp/tssm) at
+commit [`50ea0176`](https://github.com/bfbbdecomp/tssm/commit/50ea0176), and it keeps that history. Later changes
+there aren't merged here, apart from a build system update.
 
 ![Progress treemap][treemap]
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-Full disclosure: work in this repository after `50ea0176` is AI-assisted. New code is decompiled with the help of an
-LLM, then reviewed and checked against the original binary. Matching code is byte-identical to the original, but
-names, types and source structure beyond what the binary and its debug info prove may be guesses. The code inherited
-from bfbbdecomp/tssm was written by its contributors.
+The code from bfbbdecomp/tssm was written by its contributors. Work here after `50ea0176` is done with the help of an
+LLM, then reviewed and checked against the original binaries. Matching code is byte-for-byte identical to the
+original. Names, types, and the layout of the source may still be guesses where the binaries don't show them.
 
-Supported versions:
+## Versions
 
-- `GGVE78` - The SpongeBob SquarePants Movie (USA), retail Rev 1 `main.dol`
-- `GGVX78` - The SpongeBob SquarePants Movie (Europe, French/Dutch), retail `main.dol`
-- `GGVD78` - SpongeBob Schwammkopf: Der Film (Germany), retail `main.dol`
+| Version | Disc |
+| --- | --- |
+| `GGVE78` | USA, Rev 1 |
+| `GGVX78` | Europe (French/Dutch) |
+| `GGVD78` | Germany (*SpongeBob Schwammkopf: Der Film*) |
 
-Dependencies
-============
+## Dependencies
 
-Windows
---------
+### Windows
 
 On Windows, it's **highly recommended** to use native tooling. WSL or msys2 are **not** required.  
 When running under WSL, [objdiff](#diffing) is unable to get filesystem notifications for automatic rebuilds.
@@ -54,8 +57,7 @@ When running under WSL, [objdiff](#diffing) is unable to get filesystem notifica
 - Download [ninja](https://github.com/ninja-build/ninja/releases) and add it to `%PATH%`.
   - Quick install via pip: `pip install ninja`
 
-macOS
-------
+### macOS
 
 - Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
 
@@ -75,34 +77,29 @@ After OS upgrades, if macOS complains about `Wine Crossover.app` being unverifie
 sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
 ```
 
-Linux
-------
+### Linux
 
 - Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages).
 - For non-x86(_64) platforms: Install wine from your package manager.
   - For x86(_64), [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
 
-Building
-========
+## Building
 
 - Clone the repository:
 
   ```sh
-  git clone https://github.com/my/repo.git
+  git clone https://github.com/seilc/tssm.git
   ```
 
-- Copy your game's disc image to `orig/GGVE78` (`orig/GGVX78` for the European French/Dutch disc,
-  `orig/GGVD78` for the German disc).
-  - Supported formats: ISO (GCM), RVZ, WIA, WBFS, CISO, NFS, GCZ, TGC
-  - After the initial build, the disc image can be deleted to save space.
-
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/GGVE78`.
+  - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
 - Configure:
 
   ```sh
-  python configure.py
+  python configure.py              # USA
+  python configure.py -v GGVX78    # Europe
+  python configure.py -v GGVD78    # Germany
   ```
-
-  To use a version other than `GAMEID` (USA), specify it with `--version`.
 
 - Build:
 
@@ -110,8 +107,14 @@ Building
   ninja
   ```
 
-Diffing
-=======
+  The game's executable is written to `build/<VERSION>/main.dol`.
+
+## Running
+
+To run a build, copy its executable over `sys/main.dol` in a full extracted copy of the disc, then open that file in
+Dolphin.
+
+## Diffing
 
 Once the initial build succeeds, an `objdiff.json` should exist in the project root.
 
@@ -121,16 +124,19 @@ Select an object from the left sidebar to begin diffing. Changes to the project 
 
 ![](assets/objdiff.png)
 
-Credits
-=======
+## Credits
 
 **[bfbbdecomp/tssm](https://github.com/bfbbdecomp/tssm)** -
-The community decompilation this repository is forked from (at `50ea0176`), and
+The community decompilation this repository started from (at `50ea0176`), and
 [its contributors](https://github.com/bfbbdecomp/tssm/graphs/contributors).
 
 **[aidp2/tssm-decomp-fork](https://github.com/aidp2/tssm-decomp-fork)** -
-An LLM-assisted decompilation by [@aidp2](https://github.com/aidp2), released under CC0: the starting draft for
-`zUI.cpp`, `zUICustom.cpp`, `zUIMgr.cpp` and `zUIText.cpp`, a reference for TSSM's differences in other units
-converted on November 15 and 16, 2026, and evidence for the Wads' include order.
+An LLM-assisted decompilation by [@aidp2](https://github.com/aidp2), released under CC0. It was the first draft of
+`zUI.cpp`, `zUICustom.cpp`, `zUIMgr.cpp`, and `zUIText.cpp`. It was also a reference for other files converted on
+November 15 and 16, 2026. It showed the order of the includes in the `xWad` and `zWad` files too.
 
-Code ported from the Ratatouille, Rise of the Underminer and Incredibles decomps is credited in those repositories.
+**[@encounter](https://github.com/encounter)** -
+Creating [decomp-toolkit](https://github.com/encounter/decomp-toolkit),
+[dtk-template](https://github.com/encounter/dtk-template), and [objdiff](https://github.com/encounter/objdiff).
+
+Code from the Ratatouille, Rise of the Underminer, and Incredibles decompilations is credited in those repositories.
