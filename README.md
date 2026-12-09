@@ -18,9 +18,10 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A work-in-progress decompilation of *The SpongeBob SquarePants Movie* for the GameCube. The game runs on
-[EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named) game engine for the
-PlayStation 2, GameCube, and Xbox. Much of the engine code comes from the decompilations of the
+A work-in-progress decompilation of *The SpongeBob SquarePants Movie* for the GameCube.
+
+The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named)
+game engine for the PlayStation 2, GameCube, and Xbox. Much of the engine code comes from the decompilations of the
 [Ratatouille prototype](https://github.com/seilc/rat), [Rise of the Underminer](https://github.com/seilc/rotu), and
 [The Incredibles](https://github.com/seilc/incredibles), since these games share the engine. EvilEngine itself is also
 being decompiled, in [evilengine](https://github.com/seilc/evilengine).
