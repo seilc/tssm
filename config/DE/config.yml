@@ -1,11 +1,11 @@
 # See config.example.yml for documentation.
-object: orig/GGVD78/sys/main.dol
+object: orig/DE/sys/main.dol
 hash: aad582c3058a6f2adc9a391945aa0b7f796abccc
-symbols: config/GGVD78/symbols.txt
-splits: config/GGVD78/splits.txt
+symbols: config/DE/symbols.txt
+splits: config/DE/splits.txt
 symbols_known: true
 fill_gaps: false
-ldscript_template: config/GGVD78/ldscript.tpl
+ldscript_template: config/DE/ldscript.tpl
 add_relocations:
 # Hardcoded linker-symbol and TRK addresses dtk leaves as numbers.
 - source: .text:0x802B90D8

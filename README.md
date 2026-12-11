@@ -1,12 +1,12 @@
 # The SpongeBob SquarePants Movie
 
-[![Build Status]][actions] [![GGVE78 Progress]][treemap] [![GGVX78 Progress]][treemap] [![GGVD78 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
+[![Build Status]][actions] [![US Progress]][treemap] [![EU Progress]][treemap] [![DE Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/tssm/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/tssm/actions/workflows/build.yml
-[GGVE78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FGGVE78.json
-[GGVX78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FGGVX78.json
-[GGVD78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FGGVD78.json
+[US Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FUS.json
+[EU Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FEU.json
+[DE Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Ftssm%2FDE.json
 [treemap]: https://seilc.github.io/tssm/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
@@ -40,11 +40,11 @@ original. Names, types, and the layout of the source may still be guesses where 
 
 ## Versions
 
-| Version | Disc |
-| --- | --- |
-| `GGVE78` | USA, Rev 1 |
-| `GGVX78` | Europe (French/Dutch) |
-| `GGVD78` | Germany (*SpongeBob Schwammkopf: Der Film*) |
+| Version | Disc ID | What it is |
+| --- | --- | --- |
+| `US` | `GGVE78` | USA, Rev 1 |
+| `EU` | `GGVX78` | Europe (French/Dutch) |
+| `DE` | `GGVD78` | Germany (*SpongeBob Schwammkopf: Der Film*) |
 
 ## Dependencies
 
@@ -92,14 +92,14 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   git clone https://github.com/seilc/tssm.git
   ```
 
-- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/GGVE78`.
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/US`.
   - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
 - Configure:
 
   ```sh
-  python configure.py              # USA
-  python configure.py -v GGVX78    # Europe
-  python configure.py -v GGVD78    # Germany
+  python configure.py          # USA
+  python configure.py -v EU    # Europe
+  python configure.py -v DE    # Germany
   ```
 
 - Build:

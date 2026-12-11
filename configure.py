@@ -29,9 +29,9 @@ from tools.project import (
 # Game versions
 DEFAULT_VERSION = 0
 VERSIONS = [
-    "GGVE78",  # 0
-    "GGVX78",  # 1
-    "GGVD78",  # 2
+    "US",  # 0: GGVE78, US retail
+    "EU",  # 1: GGVX78, European retail (French and Dutch)
+    "DE",  # 2: GGVD78, German retail
 ]
 
 parser = argparse.ArgumentParser()
@@ -291,8 +291,8 @@ cflags_tssm = [
     "-i src/sb04/Engine/Core/x",
     "-i src/sb04/Engine/Game",
     "-DGAMECUBE",
-    "-DPAL=1" if config.version in ("GGVX78", "GGVD78") else "-DPAL=0",
-    "-DGERMAN=1" if config.version == "GGVD78" else "-DGERMAN=0",
+    "-DPAL=1" if config.version in ("EU", "DE") else "-DPAL=0",
+    "-DGERMAN=1" if config.version == "DE" else "-DGERMAN=0",
     "-prefix prefix.mch",
 ]
 
@@ -436,7 +436,7 @@ config.libs = [
             GameObject(NonMatching, "sb04/Engine/Game/zParticleCustom.cpp"),
             GameObject(NonMatching, "sb04/Engine/Core/gc/iWad.cpp", sym="on", inline="deferred"),
             GameObject(NonMatching, "sb04/Engine/Core/gc/iTRC.cpp"),
-            GameObject(MatchingFor("GGVE78"), "sb04/Engine/Core/gc/iException.cpp"),
+            GameObject(MatchingFor("US"), "sb04/Engine/Core/gc/iException.cpp"),
             GameObject(NonMatching, "sb04/Engine/Core/gc/iScrFX.cpp"),
             GameObject(NonMatching, "sb04/Engine/Core/gc/iARAMTmp.cpp"),
 
@@ -625,7 +625,7 @@ config.libs = [
             Object(Matching, "dolphin/src/gx/GXInit.c"),
             Object(Matching, "dolphin/src/gx/GXFifo.c"),
             Object(Matching, "dolphin/src/gx/GXAttr.c"),
-            Object(MatchingFor("GGVE78"), "dolphin/src/gx/GXMisc.c"),
+            Object(MatchingFor("US"), "dolphin/src/gx/GXMisc.c"),
             Object(Matching, "dolphin/src/gx/GXGeometry.c"),
             Object(Matching, "dolphin/src/gx/GXFrameBuf.c"),
             Object(Matching, "dolphin/src/gx/GXLight.c"),

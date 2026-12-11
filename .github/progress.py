@@ -40,7 +40,7 @@ import sys
 from pathlib import Path
 
 GAME = "TSSM"
-VERSIONS = ["GGVE78", "GGVX78", "GGVD78"]
+VERSIONS = ["US", "EU", "DE"]
 MAIN_VERSIONS = VERSIONS[:1]  # a line each, the other versions share one
 USERNAME = "Chris"
 CATEGORY = "game"
