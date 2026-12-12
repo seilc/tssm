@@ -42,7 +42,7 @@ original. Names, types, and the layout of the source may still be guesses where 
 
 | Version | Disc ID | What it is |
 | --- | --- | --- |
-| `US` | `GGVE78` | USA, Rev 1 |
+| `US` | `GGVE78`<br>`GGVP78` | USA, Rev 1<br>Europe (English) |
 | `EU` | `GGVX78` | Europe (French/Dutch) |
 | `DE` | `GGVD78` | Germany (*SpongeBob Schwammkopf: Der Film*) |
 
@@ -98,7 +98,7 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
 
   ```sh
   python configure.py          # USA
-  python configure.py -v EU    # Europe
+  python configure.py -v EU    # Europe (French/Dutch)
   python configure.py -v DE    # Germany
   ```
 
